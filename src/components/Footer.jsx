@@ -17,7 +17,7 @@ const PRODUCT_LINKS = [
 export default function BDGeoFooter() {
   return (
     <footer className="bg-[#1F1007] text-amber-50/80 border-t-4 border-amber-500">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Order strip */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-5 py-10 border-b border-white/10 text-center md:text-left">
           <p className="text-2xl md:text-3xl font-bold text-white leading-snug">

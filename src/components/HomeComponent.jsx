@@ -24,24 +24,6 @@ import {
   MapPin,
 } from "lucide-react";
 
-// Google Fonts: Hind Siliguri inject
-const FontInjector = () => (
-  <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
-    
-    * {
-      font-family: 'Hind Siliguri', sans-serif;
-    }
-
-    .amber-gradient {
-      background: linear-gradient(135deg, #78350f 0%, #b45309 50%, #d97706 100%);
-    }
-
-    .warm-glow {
-      box-shadow: 0 10px 30px -10px rgba(180, 83, 9, 0.3);
-    }
-  `}</style>
-);
 
 // Products Data
 const PRODUCTS = [
@@ -109,7 +91,7 @@ const PRODUCTS = [
     tag: "সেরা অফার (১০% ছাড়)",
     rating: 5.0,
     reviews: 215,
-    sizes: [{ weight: "মোট ২.৫ কেজি প্যাকেজ", price: 1550, original: 1850 }],
+    sizes: [{ weight: "২.৫ কেজি প্যাকেজ", price: 1550, original: 1850 }],
     features: [
       "সব স্বাদের এক রাজকীয় উপহার",
       "বিনামূল্যে সুন্দর প্যাকেজিং",
@@ -291,8 +273,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] text-stone-800 antialiased selection:bg-amber-200 selection:text-amber-900">
-      <FontInjector />
+    <div className="min-h-screen   text-stone-800 antialiased">
+  
 
       {/* Floating Toast Notification */}
       {toastMessage && (
@@ -304,15 +286,14 @@ export default function App() {
         </div>
       )}
 
-      {/* Sticky Header / Navigation */}
       {/* Sticky Header */}
-      <header className="sticky top-0 z-40 bg-[#FFFBF2]/95 backdrop-blur-md border-b-2 border-amber-400 shadow-[0_6px_20px_-12px_rgba(59,31,14,0.35)]">
+      <header className="sticky top-0 z-40 bg-[#FFFBF2]/95 backdrop-blur-md border-b-2 border-amber-400 shadow-[0_6px_20px_-12px_rgba(31,77,43,0.4)]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3">
           <a href="#" className="shrink-0">
             <img src="/logo.png" alt="লোগো" className="w-20 md:w-32" />
           </a>
 
-          <nav className="hidden lg:flex items-center gap-1 text-base font-semibold text-stone-700">
+          <nav className="hidden lg:flex items-center gap-1 text-lg font-semibold text-stone-700">
             {[
               ["#about", "আমাদের বৈশিষ্ট্য"],
               ["#products", "গুড়ের ধরন ও দাম"],
@@ -322,7 +303,7 @@ export default function App() {
               <a
                 key={href}
                 href={href}
-                className="px-3 py-2 rounded-full hover:bg-amber-100 hover:text-amber-900 transition-colors"
+                className="px-3 py-2 rounded-full hover:bg-[#1F4D2B]/10 hover:text-[#1F4D2B] transition-colors"
               >
                 {label}
               </a>
@@ -332,30 +313,29 @@ export default function App() {
           <div className="flex items-center gap-2 sm:gap-3">
             <a
               href="tel:01700000000"
-              className="hidden xl:flex items-center gap-2 text-amber-950 font-bold text-md"
+              className="hidden xl:flex items-center gap-2 text-[#1F4D2B] font-bold text-base"
             >
-              <span className="p-2 rounded-full bg-amber-100">
+              <span className="p-2 rounded-full bg-[#1F4D2B]/10">
                 <PhoneCall className="w-4 h-4" />
               </span>
               ০১৭০০-০০০০০০
             </a>
 
-            {/* Main sales button, visible on mobile too */}
             <a
               href="#products"
-              className="whitespace-nowrap rounded-full bg-gradient-to-b from-amber-400 to-amber-500 px-4 md:px-6 py-2 md:py-2.5 text-sm md:text-base font-extrabold text-[#3B1F0E] border-b-4 border-amber-700 hover:brightness-105 active:border-b-2 active:translate-y-0.5 transition-all"
+              className="whitespace-nowrap rounded-full bg-gradient-to-b from-amber-400 to-amber-500 px-4 md:px-6 py-2 md:py-2.5 text-sm md:text-base font-bold text-[#12301B] border-b-4 border-amber-700 hover:brightness-105 active:border-b-2 active:translate-y-0.5 transition-all"
             >
               অর্ডার করুন
             </a>
 
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2.5 rounded-full bg-[#3B1F0E] text-amber-50 hover:bg-amber-900 transition-colors"
+              className="relative p-2.5 rounded-full bg-[#1F4D2B] text-amber-50 hover:bg-[#2C6A3C] transition-colors"
               aria-label="কার্ট দেখুন"
             >
               <ShoppingBag className="w-5 h-5" />
               {totalCartCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-red-600 text-white text-xs font-black flex items-center justify-center ring-2 ring-[#FFFBF2]">
+                <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center ring-2 ring-[#FFFBF2]">
                   {totalCartCount}
                 </span>
               )}
@@ -363,7 +343,7 @@ export default function App() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-[#3B1F0E] hover:bg-amber-100"
+              className="lg:hidden p-2 rounded-lg text-[#1F4D2B] hover:bg-[#1F4D2B]/10"
               aria-label="মেনু"
               aria-expanded={mobileMenuOpen}
             >
@@ -388,14 +368,14 @@ export default function App() {
                 key={href}
                 href={href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-3 border-b border-amber-100 font-semibold text-stone-800"
+                className="block py-3 border-b border-[#1F4D2B]/10 font-semibold text-stone-800"
               >
                 {label}
               </a>
             ))}
             <a
               href="tel:01700000000"
-              className="mt-3 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#3B1F0E] text-amber-50 font-bold text-sm"
+              className="mt-3 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#1F4D2B] text-amber-50 font-bold text-sm"
             >
               <PhoneCall className="w-4 h-4" />
               কল করে অর্ডার দিন: ০১৭০০-০০০০০০
@@ -404,100 +384,73 @@ export default function App() {
         )}
       </header>
 
-      {/* FUDDO FOODS - HERO SECTION */}
-      <section className="relative w-full min-h-[520px] sm:min-h-[580px] lg:min-h-[680px] overflow-hidden bg-[#17351D]">
-        {/* Background Image */}
+      {/* HERO SECTION */}
+      <section className="relative w-full overflow-hidden bg-[#12301B]">
         <img
           src="https://7vgva7cju0vcfvwf.public.blob.vercel-storage.com/8ccae890-bdef-4406-a353-091d66bb1bdd.png"
-          alt="Fuddo Foods Traditional Khejur Gur"
+          alt="Fuddo Foods-এর ঐতিহ্যবাহী খেজুরের গুড়"
           fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#12301B] via-[#12301B]/70 to-[#12301B]/10 lg:bg-gradient-to-r lg:from-[#12301B]/95 lg:via-[#12301B]/65 lg:to-transparent" />
 
-        {/* Dark Overlay for Text Visibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#102515]/90 via-[#102515]/65 to-transparent" />
+        <div className="relative z-10 max-w-7xl mx-auto min-h-[600px] lg:min-h-[680px] px-5 flex items-end lg:items-center">
+          <div className="w-full max-w-xl mx-auto lg:mx-0 text-center lg:text-left pt-40 pb-10 lg:py-16">
+            <p className="text-amber-300 text-base sm:text-lg font-semibold mb-3">
+              বাংলার ঐতিহ্যবাহী স্বাদ
+            </p>
 
-        {/* Bottom Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#102515]/60 via-transparent to-transparent" />
-
-        {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto min-h-[520px] sm:min-h-[580px] lg:min-h-[680px] px-5  flex items-center">
-          <div className="max-w-xl text-center lg:text-left py-16">
-            {/* Small Label */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400/15 border border-amber-300/40 backdrop-blur-md mb-6">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              <span className="text-amber-200 text-sm font-semibold">
-                বাংলার ঐতিহ্যবাহী স্বাদ
-              </span>
-            </div>
-
-            {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.3] tracking-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.3]">
               রাজশাহীর
-              <span className="block text-[#FFD477] mt-1">ঐতিহ্যবাহী</span>
-              <span className="block mt-1">খেজুরের গুড়</span>
+              <span className="block text-[#FFD477]">ঐতিহ্যবাহী</span>
+              <span className="block">খেজুরের গুড়</span>
             </h1>
 
-            {/* Highlight Divider */}
-            <div className="flex items-center justify-center lg:justify-start gap-3 mt-6 mb-5">
-              <div className="w-16 h-1 rounded-full bg-amber-400" />
-              <div className="w-2 h-2 rounded-full bg-amber-200" />
-            </div>
-
-            {/* Description */}
-            <p className="text-base sm:text-lg text-white/90 leading-[1.9] max-w-lg mx-auto lg:mx-0">
+            <p className="mt-5 text-base sm:text-lg text-white/90 leading-[1.9] max-w-lg mx-auto lg:mx-0">
               শীতের আমেজে উপভোগ করুন খেজুরের গুড়ের মিষ্টি ঘ্রাণ ও ঐতিহ্যবাহী
               স্বাদ। বাংলার চিরচেনা স্বাদ পৌঁছে যাক আপনার ঘরে।
             </p>
 
-            {/* Product Highlights */}
-            <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-7">
+            <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-6">
               {["পাটালি গুড়", "ঝোলা গুড়", "দানাদার গুড়"].map((item) => (
-                <span
+                <a
                   key={item}
-                  className="px-4 py-2 rounded-full bg-white/10 border border-white/25 text-white text-sm font-semibold backdrop-blur-sm"
+                  href="#products"
+                  className="px-4 py-2 rounded-full bg-white/10 border border-white/25 text-white text-sm font-semibold backdrop-blur-sm hover:bg-white/20"
                 >
                   {item}
-                </span>
+                </a>
               ))}
             </div>
 
-            {/* CTA */}
-            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <a
                 href="#products"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#F5B942] to-[#D88B20] text-[#30200A] font-extrabold text-base shadow-xl shadow-black/20 hover:scale-105 hover:shadow-2xl transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 px-9 py-4 rounded-full bg-gradient-to-b from-amber-400 to-amber-500 text-[#12301B] text-lg font-bold border-b-4 border-amber-700 hover:brightness-105 active:border-b-2 active:translate-y-0.5 transition-all"
               >
                 এখনই অর্ডার করুন
                 <ShoppingBag className="w-5 h-5" />
               </a>
-
               <a
                 href="#products"
-                className="text-white font-semibold text-sm sm:text-base underline underline-offset-4 decoration-amber-400 hover:text-amber-300 transition-colors"
+                className="text-white font-semibold underline underline-offset-4 decoration-amber-400 hover:text-amber-300"
               >
                 আমাদের পণ্য দেখুন
               </a>
             </div>
 
-            {/* Website */}
-            <p className="mt-8 text-amber-100/80 text-sm font-medium tracking-wide">
+            <p className="mt-8 text-amber-100/80 text-sm">
               www.fuddofoods.shop
             </p>
           </div>
         </div>
-
-        {/* Bottom Accent */}
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
       </section>
 
-      {/* WHY CHOOSE US / VALUE PROPOSITIONS */}
       {/* WHY CHOOSE US */}
-      {/* Add to your import: Leaf, Flame, Package, HandCoins from "lucide-react" */}
       <section id="about" className="py-14 md:py-20 bg-[#FFF8EA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center mb-10 md:mb-14">
-            <h2 className="text-3xl md:text-5xl font-bold text-[#3B1F0E] leading-[1.35]">
+            <h2 className="text-3xl md:text-5xl font-bold text-[#1F4D2B] leading-[1.35]">
               কেন ফুদ্দো ফুডসের গুড়?
             </h2>
             <p className="mt-3 text-base md:text-lg text-stone-600 leading-relaxed">
@@ -530,13 +483,13 @@ export default function App() {
             ].map(({ Icon, title, text }) => (
               <div
                 key={title}
-                className="flex sm:flex-col gap-4 rounded-2xl bg-white p-5 md:p-6 border border-amber-200 border-b-4 border-b-amber-500"
+                className="flex sm:flex-col gap-4 rounded-2xl bg-white p-5 md:p-6 border border-[#1F4D2B]/15 border-b-4 border-b-[#1F4D2B]"
               >
-                <div className="shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#3B1F0E] text-amber-300 flex items-center justify-center">
+                <div className="shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#1F4D2B] text-amber-300 flex items-center justify-center">
                   <Icon className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#3B1F0E] mb-2">
+                  <h3 className="text-lg font-bold text-[#1F4D2B] mb-2">
                     {title}
                   </h3>
                   <p className="text-[15px] text-stone-600 leading-[1.8]">
@@ -550,18 +503,17 @@ export default function App() {
           <div className="mt-10 text-center">
             <a
               href="#products"
-              className="inline-block rounded-full bg-gradient-to-b from-amber-400 to-amber-500 px-9 py-3.5 text-lg font-bold text-[#3B1F0E] border-b-4 border-amber-700 hover:brightness-105 active:border-b-2 active:translate-y-0.5 transition-all"
+              className="inline-block rounded-full bg-gradient-to-b from-amber-400 to-amber-500 px-9 py-3.5 text-lg font-bold text-[#12301B] border-b-4 border-amber-700 hover:brightness-105 active:border-b-2 active:translate-y-0.5 transition-all"
             >
               এখনই অর্ডার করুন
             </a>
           </div>
         </div>
       </section>
-
-      {/* PRODUCT SHOWCASE SECTION */}
+      
       {/* PRODUCT SHOWCASE */}
       <section id="products" className="py-14 md:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center mb-10">
             <h2 className="text-3xl md:text-5xl font-bold text-[#3B1F0E] leading-[1.35]">
               আপনার পছন্দের গুড় বেছে নিন
@@ -617,11 +569,11 @@ export default function App() {
                     <h3 className="mt-2 text-xl font-bold text-[#3B1F0E]">
                       {product.name}
                     </h3>
-                    <p className="mt-1 text-sm text-stone-500 leading-relaxed">
+                    <p className="mt-1 text-md text-stone-500 leading-relaxed">
                       {product.subtitle}
                     </p>
 
-                    <ul className="my-4 space-y-1.5 text-sm text-stone-600">
+                    <ul className="my-4 space-y-1.5 text-md text-stone-600">
                       {product.features.map((feat) => (
                         <li key={feat} className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -643,7 +595,7 @@ export default function App() {
                                 [product.id]: idx,
                               })
                             }
-                            className={`rounded-xl border-2 py-2 text-sm font-bold transition-colors ${
+                            className={`rounded-xl border-2 py-2 text-md font-bold transition-colors ${
                               sizeIndex === idx
                                 ? "border-amber-500 bg-amber-100 text-[#3B1F0E]"
                                 : "border-stone-200 text-stone-600 hover:border-amber-300"
@@ -668,14 +620,14 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleQuickBuy(product, sizeIndex)}
-                        className="w-full rounded-xl bg-gradient-to-b from-amber-400 to-amber-500 py-3 text-base font-bold text-[#3B1F0E] border-b-4 border-amber-700 hover:brightness-105 active:border-b-2 active:translate-y-0.5 transition-all"
+                        className="w-full rounded-xl bg-gradient-to-b from-amber-400 to-amber-500 py-3 text-lg font-bold text-[#3B1F0E] border-b-4 border-amber-700 hover:brightness-105 active:border-b-2 active:translate-y-0.5 transition-all"
                       >
                         এখনই অর্ডার করুন
                       </button>
                       <button
                         type="button"
                         onClick={() => addToCart(product, sizeIndex)}
-                        className="mt-2 w-full flex items-center justify-center gap-1.5 rounded-xl border border-[#3B1F0E]/30 py-2.5 text-sm font-bold text-[#3B1F0E] hover:bg-amber-50 transition-colors"
+                        className="mt-2 w-full flex items-center justify-center gap-1.5 rounded-xl border border-[#3B1F0E]/30 py-2.5 text-lg font-bold text-[#3B1F0E] hover:bg-amber-50 transition-colors"
                       >
                         <Plus className="w-4 h-4" />
                         কার্টে রাখুন

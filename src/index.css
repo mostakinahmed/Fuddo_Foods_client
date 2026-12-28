@@ -1,8 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
+@font-face {
+  font-family: "SolaimanLipi";
+  src: url("/fonts/SolaimanLipi.ttf") format("truetype");
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: "Hind Siliguri", sans-serif;
+  --font-sans: "SolaimanLipi", "Hind Siliguri", sans-serif;
 
   --color-border: hsl(var(--border));
   --color-background: hsl(var(--background));
@@ -42,20 +48,20 @@
 @layer base {
   :root {
     --background: 42 100% 97%;
-    --foreground: 22 50% 14%;
+    --foreground: 136 30% 12%;
     --card: 0 0% 100%;
-    --primary: 36 90% 45%;
-    --primary-foreground: 22 60% 14%;
-    --border: 40 60% 86%;
+    --primary: 136 43% 21%;
+    --primary-foreground: 42 100% 97%;
+    --border: 90 25% 85%;
   }
 
   .dark {
-    --background: 22 40% 7%;
-    --foreground: 40 60% 92%;
-    --card: 22 35% 11%;
-    --primary: 38 92% 55%;
-    --primary-foreground: 22 60% 14%;
-    --border: 25 30% 22%;
+    --background: 136 30% 7%;
+    --foreground: 42 60% 92%;
+    --card: 136 28% 11%;
+    --primary: 136 40% 55%;
+    --primary-foreground: 136 40% 8%;
+    --border: 136 20% 22%;
   }
 
   * {
@@ -110,7 +116,7 @@
 
 @utility cosmic-button {
   @apply px-6 py-2 rounded-full bg-primary text-primary-foreground font-semibold
-         transition-all duration-300 hover:shadow-[0_0_10px_rgba(217,140,11,0.5)]
+         transition-all duration-300 hover:shadow-[0_0_10px_rgba(31,77,43,0.5)]
          hover:scale-105 active:scale-95;
 }
 
